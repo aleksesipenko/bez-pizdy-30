@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Чат «Без пизды 3.0»</title>
+    <title>Без пизды 3.0</title>
     <meta name="description" content="Чат без лишних разговоров. Только суть.">
     <style>
         * {
@@ -14,165 +14,238 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0a0a0a;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+            color: #e0e0e0;
+            line-height: 1.6;
         }
 
         .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 600px;
-            width: 100%;
-            padding: 40px;
-            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
         }
 
-        .emoji {
-            font-size: 80px;
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            font-size: 48px;
             margin-bottom: 20px;
         }
 
         h1 {
             font-size: 2.5em;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa07a 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 15px;
         }
 
         .subtitle {
-            font-size: 1.3em;
-            color: #555;
-            margin-bottom: 30px;
-            font-weight: 300;
+            font-size: 1.2em;
+            color: #888;
+            max-width: 500px;
+            margin: 0 auto;
         }
 
-        .features {
-            text-align: left;
-            margin: 30px 0;
+        .members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
         }
 
-        .feature {
+        .card {
+            background: #151515;
+            border: 1px solid #252525;
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #ff6b6b;
+        }
+
+        .card-header {
             display: flex;
             align-items: center;
-            padding: 15px;
-            margin: 10px 0;
-            background: #f8f9fa;
-            border-radius: 10px;
-            transition: transform 0.2s, box-shadow 0.2s;
+            gap: 12px;
+            margin-bottom: 12px;
         }
 
-        .feature:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .feature-emoji {
-            font-size: 1.5em;
-            margin-right: 15px;
-            width: 40px;
-        }
-
-        .feature-text {
-            flex: 1;
-        }
-
-        .feature-title {
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa07a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
             font-weight: 600;
-            color: #333;
-            margin-bottom: 5px;
+            color: #0a0a0a;
         }
 
-        .feature-desc {
-            color: #666;
-            font-size: 0.95em;
+        .name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .username {
+            font-size: 0.9em;
+            color: #ff6b6b;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9em;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            color: #aaa;
         }
 
         .cta {
-            margin-top: 30px;
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 15px;
-            color: white;
+            text-align: center;
+            padding: 40px;
+            background: #151515;
+            border-radius: 16px;
+            border: 1px solid #252525;
         }
 
         .cta h2 {
             font-size: 1.5em;
             margin-bottom: 10px;
+            color: #fff;
         }
 
         .cta p {
-            opacity: 0.9;
-            font-size: 0.95em;
+            color: #666;
         }
 
-        .footer {
-            margin-top: 30px;
-            color: #999;
-            font-size: 0.85em;
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #444;
+            font-size: 0.9em;
         }
 
         @media (max-width: 600px) {
-            .container {
-                padding: 25px;
-            }
-
-            h1 {
-                font-size: 2em;
-            }
-
-            .subtitle {
-                font-size: 1.1em;
-            }
-
-            .emoji {
-                font-size: 60px;
-            }
+            h1 { font-size: 1.8em; }
+            .container { padding: 40px 16px; }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="emoji">💬</div>
-        <h1>Без пизды 3.0</h1>
-        <p class="subtitle">Чат без лишних разговоров. Только суть.</p>
+        <header>
+            <div class="logo">💬</div>
+            <h1>Без пизды 3.0</h1>
+            <p class="subtitle">Чат без лишних разговоров. Только суть.</p>
+        </header>
 
-        <div class="features">
-            <div class="feature">
-                <div class="feature-emoji">🎯</div>
-                <div class="feature-text">
-                    <div class="feature-title">По делу</div>
-                    <div class="feature-desc">Никакой воды, только факты и решения</div>
+        <div class="members">
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">К</div>
+                    <div>
+                        <div class="name">Кирилл Лейм</div>
+                        <div class="username">@defalted</div>
+                    </div>
+                </div>
+                <div class="location">📍 Ставрополь / Невинномысск</div>
+                <div class="tags">
+                    <span class="tag">общага</span>
+                    <span class="tag">мага</span>
+                    <span class="tag">техника</span>
+                    <span class="tag">игры</span>
                 </div>
             </div>
 
-            <div class="feature">
-                <div class="feature-emoji">🤝</div>
-                <div class="feature-text">
-                    <div class="feature-title">Доверие</div>
-                    <div class="feature-desc">Мужики, которые знают друг друга</div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">Д</div>
+                    <div>
+                        <div class="name">Даниил Худяков</div>
+                        <div class="username">@NaksAvals</div>
+                    </div>
+                </div>
+                <div class="location">📍 Ставрополь</div>
+                <div class="tags">
+                    <span class="tag">цены</span>
+                    <span class="tag">Apple</span>
+                    <span class="tag">AI</span>
                 </div>
             </div>
 
-            <div class="feature">
-                <div class="feature-emoji">🦾</div>
-                <div class="feature-text">
-                    <div class="feature-title">JARVIS-NEVINKA</div>
-                    <div class="feature-desc">ИИ-помощник на страже беседы</div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">Р</div>
+                    <div>
+                        <div class="name">Рома Павлов</div>
+                        <div class="username">@Testarozza_original</div>
+                    </div>
+                </div>
+                <div class="location">📍 Ростов</div>
+                <div class="tags">
+                    <span class="tag">мемы</span>
+                    <span class="tag">подъебы</span>
+                    <span class="tag">движ</span>
                 </div>
             </div>
 
-            <div class="feature">
-                <div class="feature-emoji">🌍</div>
-                <div class="feature-text">
-                    <div class="feature-title">География</div>
-                    <div class="feature-desc">Ставрополь, Новочеркасск, Ростов, Германия</div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">Г</div>
+                    <div>
+                        <div class="name">Гусь</div>
+                        <div class="username">@ik16a1</div>
+                    </div>
+                </div>
+                <div class="location">📍 Невинка</div>
+                <div class="tags">
+                    <span class="tag">военка</span>
+                    <span class="tag">диплом</span>
+                    <span class="tag">айфон</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">И</div>
+                    <div>
+                        <div class="name">Ivan</div>
+                        <div class="username">@E1TheGuy</div>
+                    </div>
+                </div>
+                <div class="location">📍 Германия</div>
+                <div class="tags">
+                    <span class="tag">евро</span>
+                    <span class="tag">гитара</span>
+                    <span class="tag">бытовуха</span>
                 </div>
             </div>
         </div>
@@ -182,9 +255,9 @@
             <p>Скорее всего, нет. И это правильно.</p>
         </div>
 
-        <div class="footer">
-            Сделано с 💜 в 2026
-        </div>
+        <footer>
+            © 2026 Без пизды 3.0
+        </footer>
     </div>
 </body>
 </html>
